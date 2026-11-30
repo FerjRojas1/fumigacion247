@@ -24,9 +24,10 @@ export async function Footer() {
           <LogoMark size={64} />
           <div>
             <p className="titulo text-[28px]">
-              {footer.marca} <span className="text-rojo">{footer.marcaRoja}</span>
+              <span className="block">{footer.marca}</span>
+              <span className="block text-[20px] text-rojo">{footer.marcaRoja}</span>
             </p>
-            <p className="etiqueta mt-1 text-ceniza">{footer.bajada}</p>
+            <p className="etiqueta mt-1.5 text-ceniza">{footer.bajada}</p>
           </div>
         </div>
 

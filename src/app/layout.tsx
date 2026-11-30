@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, IBM_Plex_Mono, Inter } from "next/font/google";
-import { seo, siteUrl } from "@/content";
+import { marca, seo, siteUrl } from "@/content";
 import "./globals.css";
 
 // "Big Shoulders Display" hoy se publica como "Big Shoulders" con eje de tamaño óptico:
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "es_AR",
-    siteName: "Fumigación 24/7",
+    siteName: `${marca.nombre} · ${marca.eslogan}`,
     title: seo.title,
     description: seo.description,
     url: "/",

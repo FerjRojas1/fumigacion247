@@ -42,8 +42,9 @@ export function Hero() {
           id="hero-titulo"
           className="titulo mt-6 text-[clamp(3.25rem,17vw,13rem)] [text-shadow:0_4px_40px_rgba(7,7,7,0.9),0_0_12px_rgba(7,7,7,0.8)]"
         >
+          {/* Marca gigante en hueso; eslogan en rojo, más chico y en una línea. */}
           <span className="block text-hueso">{hero.titulo[0]}</span>
-          <span className="block text-rojo">{hero.titulo[1]}</span>
+          <span className="mt-2 block text-[clamp(1.9rem,9.5vw,6.5rem)] text-rojo">{hero.titulo[1]}</span>
         </h1>
 
         <p className="mt-7 max-w-[34rem] text-[17px] leading-[1.7] text-hueso-suave [text-shadow:0_2px_16px_rgba(7,7,7,0.95)] md:text-lg">

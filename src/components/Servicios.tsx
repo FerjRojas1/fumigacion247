@@ -1,5 +1,12 @@
-import { mensajes, servicios } from "@/content";
+import { mensajes, servicios, type AcentoServicio } from "@/content";
 import { externo, waLink } from "@/lib/links";
+
+/** Clases completas (no armadas con template) para que Tailwind las detecte. */
+const acentos: Record<AcentoServicio, string> = {
+  rojo: "group-hover:text-rojo group-focus-visible:text-rojo",
+  verde: "group-hover:text-verde group-focus-visible:text-verde",
+  celeste: "group-hover:text-celeste group-focus-visible:text-celeste",
+};
 
 export function Servicios() {
   return (
@@ -22,7 +29,7 @@ export function Servicios() {
                 {...externo}
                 className={`group contenedor block py-7 text-left md:py-11 ${derecha ? "md:text-right" : ""}`}
               >
-                <h3 className="titulo text-[clamp(1.9rem,10vw,8.5rem)] text-hueso transition-colors group-hover:text-rojo">
+                <h3 className={`titulo text-[clamp(1.9rem,10vw,8.5rem)] text-hueso transition-colors ${acentos[s.acento ?? "rojo"]}`}>
                   {s.nombre}
                 </h3>
                 <p

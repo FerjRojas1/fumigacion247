@@ -21,10 +21,15 @@ export const siteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");
 
+/** Marca: el nombre va en hueso y el eslogan, en rojo. */
+export const marca = {
+  nombre: "Jack Black",
+  eslogan: "Fumigación 24/7",
+};
+
 export const seo = {
-  title: "Fumigación 24/7 — Control de plagas en CABA y alrededores",
-  description:
-    "Fumigaciones, desinsectaciones, desratizaciones y limpieza de tanques en CABA y alrededores. Guardia las 24 horas, los 7 días. Escribinos por WhatsApp o llamanos.",
+  title: `${marca.nombre} · ${marca.eslogan} en CABA y alrededores`,
+  description: `${marca.nombre}: fumigaciones, desinsectaciones, desratizaciones y limpieza de tanques en CABA y alrededores. Guardia las 24 horas, los 7 días. Escribinos por WhatsApp o llamanos.`,
 };
 
 export const mensajes = {
@@ -42,7 +47,7 @@ export const nav = [
 
 export const hero = {
   etiqueta: " Control de plagas · CABA y alrededores",
-  titulo: ["FUMIGACIÓN", "24/7"],
+  titulo: [marca.nombre.toUpperCase(), marca.eslogan.toUpperCase()], // [marca en hueso, eslogan en rojo]
   bajada:
     "Las plagas aparecen a cualquier hora. Nosotros también. Cucarachas, ratas, chinches, avispas y más.",
   ctaWhatsapp: "Escribinos por WhatsApp",
@@ -71,6 +76,9 @@ export const heroPlagas: {
   { plaga: "cucaracha", a: 335, near: "clamp(160px, 26vw, 330px)", size: 96, delay: 0.45 },
 ];
 
+/** Color del título del servicio al pasar el puntero. Por defecto, rojo. */
+export type AcentoServicio = "rojo" | "verde" | "celeste";
+
 export const servicios = {
   etiqueta: "Servicios",
   publico: "Para hogares, empresas y consorcios",
@@ -79,6 +87,7 @@ export const servicios = {
     {
       nombre: "Fumigaciones ecológicas",
       descripcion: "Productos de bajo impacto para ambientes con chicos, mascotas o alimentos.",
+      acento: "verde",
     },
     { nombre: "Desinsectaciones", descripcion: "Cucarachas, hormigas, pulgas, chinches y otros insectos." },
     { nombre: "Desratizaciones", descripcion: "Ratas y ratones: cebos, tramperas y cierre de accesos." },
@@ -86,8 +95,9 @@ export const servicios = {
     {
       nombre: "Limpieza de tanques de agua",
       descripcion: "Limpieza y desinfección para casas, comercios y consorcios.",
+      acento: "celeste",
     },
-  ],
+  ] as { nombre: string; descripcion: string; acento?: AcentoServicio }[],
 };
 
 export const fraseMarca = {
@@ -161,16 +171,6 @@ export const nosotros = {
   ],
 };
 
-export const comoTrabajamos = {
-  etiqueta: "Cómo trabajamos",
-  pasos: [
-    { titulo: "Diagnóstico", texto: "Identificamos la plaga y por dónde entra." },
-    { titulo: "Tratamiento", texto: "Aplicamos el método justo para esa plaga y ese lugar." },
-    { titulo: "Seguimiento", texto: "Volvemos a controlar que no quede nada." },
-    { titulo: "Certificado", texto: "Te dejamos el certificado del servicio." },
-  ],
-};
-
 export const faq = {
   etiqueta: "Preguntas frecuentes",
   titulo: ["LO QUE NOS", "PREGUNTAN SIEMPRE."],
@@ -212,8 +212,8 @@ export const cierre = {
 };
 
 export const footer = {
-  marca: "FUMIGACIÓN",
-  marcaRoja: "24/7",
+  marca: marca.nombre.toUpperCase(),
+  marcaRoja: marca.eslogan.toUpperCase(),
   bajada: "Control de plagas · Día y noche",
-  legal: "Fumigación 24/7 · CABA y alrededores",
+  legal: `${marca.nombre} · ${marca.eslogan} · CABA y alrededores`,
 };

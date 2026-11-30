@@ -1,5 +1,4 @@
 import { Cierre } from "@/components/Cierre";
-import { ComoTrabajamos } from "@/components/ComoTrabajamos";
 import { FAQ } from "@/components/FAQ";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Footer } from "@/components/Footer";
@@ -24,7 +23,6 @@ export default function Home() {
         <Plagas />
         <ParaQuien />
         <Nosotros />
-        <ComoTrabajamos />
         <FAQ />
         <Cierre />
       </main>

@@ -1,9 +1,11 @@
-import { contacto, faq, seo, siteUrl } from "@/content";
+import { contacto, faq, marca, seo, siteUrl } from "@/content";
 
 const negocio = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  name: "Fumigación 24/7",
+  name: marca.nombre,
+  alternateName: `${marca.nombre} ${marca.eslogan}`,
+  slogan: marca.eslogan,
   description: seo.description,
   url: siteUrl,
   image: `${siteUrl}/opengraph-image.png`,

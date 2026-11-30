@@ -1,4 +1,4 @@
-import { nav } from "@/content";
+import { marca, nav } from "@/content";
 import { MobileMenu } from "./MobileMenu";
 import { BotonLlamar } from "./ui/Accion";
 import { LogoMark } from "./ui/LogoMark";
@@ -7,7 +7,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-grafito bg-[rgba(7,7,7,0.86)] backdrop-blur-[8px]">
       <div className="contenedor flex h-[var(--nav-h)] items-center justify-between gap-4">
-        <a href="#inicio" aria-label="Fumigación 24/7, inicio" className="rounded-full">
+        <a href="#inicio" aria-label={`${marca.nombre}, inicio`} className="rounded-full">
           <LogoMark size={52} />
         </a>
 

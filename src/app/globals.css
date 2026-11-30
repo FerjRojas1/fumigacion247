@@ -9,6 +9,8 @@
   --color-hueso-suave: #c9c6bf;
   --color-ceniza: #9a9a9a;
   --color-rojo: #f2382c;
+  --color-verde: #3ddc84; /* hover de "Fumigaciones ecológicas" */
+  --color-celeste: #4fc3f7; /* hover de "Limpieza de tanques de agua" */
 
   --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
@@ -171,7 +173,7 @@ section[id] {
   }
 }
 
-/* El "repelente": onda roja que sale del 24/7 */
+/* El "repelente": onda roja que sale del título */
 .hero-onda {
   position: absolute;
   left: 50%;
