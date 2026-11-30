@@ -23,8 +23,9 @@ export function Navbar() {
               ))}
             </ul>
           </nav>
-          <BotonLlamar variante="rojo" ariaLabel="Llamanos por teléfono" className="px-5">
-            Llamanos
+          <BotonLlamar variante="rojo" ariaLabel="Llamanos por teléfono" className="px-5 max-[359px]:px-3.5">
+            {/* En menos de 360px queda solo el ícono; el aria-label conserva el nombre accesible. */}
+            <span className="max-[359px]:sr-only">Llamanos</span>
           </BotonLlamar>
           <MobileMenu />
         </div>

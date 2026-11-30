@@ -1,10 +1,9 @@
 import { cacheLife } from "next/cache";
-import { contacto, esPendiente, footer, mensajes } from "@/content";
+import { contacto, footer, mensajes } from "@/content";
 import { externo } from "@/lib/links";
 import { BotonLlamar, BotonWhatsApp } from "./ui/Accion";
 import { IconInstagram } from "./ui/Icons";
 import { LogoMark } from "./ui/LogoMark";
-import { Dato } from "./ui/Textos";
 
 async function anioActual() {
   "use cache";
@@ -17,10 +16,9 @@ const botonBorde =
 
 export async function Footer() {
   const anio = await anioActual();
-  const igPendiente = esPendiente(contacto.instagram);
 
   return (
-    <footer className="pb-24 md:pb-0">
+    <footer className="pb-24 lg:pb-0">
       <div className="contenedor flex flex-col gap-10 py-14 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-4">
           <LogoMark size={64} />
@@ -33,12 +31,7 @@ export async function Footer() {
         </div>
 
         <div className="flex flex-wrap gap-3">
-          {igPendiente ? (
-            <span className={botonBorde}>
-              <IconInstagram />
-              Instagram <Dato valor={contacto.instagram} />
-            </span>
-          ) : (
+          {contacto.instagram && (
             <a
               href={`https://instagram.com/${contacto.instagram}`}
               {...externo}
@@ -52,7 +45,7 @@ export async function Footer() {
           <BotonWhatsApp mensaje={mensajes.general} variante="borde" ariaLabel="Escribinos por WhatsApp" className="px-5">
             WhatsApp
           </BotonWhatsApp>
-          <BotonLlamar variante="borde" ariaLabel="Llamanos por teléfono" className="px-5">
+          <BotonLlamar variante="borde" ariaLabel="Llamar por teléfono" className="px-5">
             Llamar
           </BotonLlamar>
         </div>
@@ -63,7 +56,7 @@ export async function Footer() {
           <p>
             © {anio} {footer.legal}
           </p>
-          <Dato valor={contacto.habilitacion} />
+          {contacto.habilitacion && <p>{contacto.habilitacion}</p>}
         </div>
       </div>
     </footer>

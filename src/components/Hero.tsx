@@ -8,7 +8,7 @@ export function Hero() {
     <section
       id="inicio"
       aria-labelledby="hero-titulo"
-      className="relative isolate flex min-h-[calc(100svh-var(--nav-h))] items-center overflow-hidden border-b border-grafito md:min-h-[56rem]"
+      className="relative isolate flex min-h-[calc(100svh-var(--nav-h))] items-center overflow-hidden border-b border-grafito md:min-h-[min(calc(100svh-var(--nav-h)),52rem)]"
     >
       {/* Fondo de puntos y animación: decorativos */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -35,12 +35,12 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="contenedor flex flex-col items-center py-20 text-center">
+      <div className="contenedor flex flex-col items-center py-14 text-center md:py-20">
         <p className="etiqueta text-ceniza">{hero.etiqueta}</p>
 
         <h1
           id="hero-titulo"
-          className="titulo mt-6 text-[clamp(4.4rem,15vw,13rem)] [text-shadow:0_4px_40px_rgba(7,7,7,0.9),0_0_12px_rgba(7,7,7,0.8)]"
+          className="titulo mt-6 text-[clamp(3.25rem,17vw,13rem)] [text-shadow:0_4px_40px_rgba(7,7,7,0.9),0_0_12px_rgba(7,7,7,0.8)]"
         >
           <span className="block text-hueso">{hero.titulo[0]}</span>
           <span className="block text-rojo">{hero.titulo[1]}</span>

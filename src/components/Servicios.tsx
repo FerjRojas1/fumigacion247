@@ -4,7 +4,7 @@ import { externo, waLink } from "@/lib/links";
 export function Servicios() {
   return (
     <section id="servicios" aria-labelledby="servicios-titulo" className="border-b border-grafito">
-      <div className="contenedor flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-20 pb-10 md:pt-28">
+      <div className="contenedor flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-16 pb-8 md:pt-28 md:pb-10">
         <h2 id="servicios-titulo" className="etiqueta text-rojo">
           {servicios.etiqueta}
         </h2>
@@ -13,23 +13,25 @@ export function Servicios() {
 
       <ul>
         {servicios.items.map((s, i) => {
+          // En móvil todo alineado a la izquierda; la alternancia es solo desde md.
           const derecha = i % 2 === 1;
           return (
             <li key={s.nombre} className="border-t border-grafito">
               <a
                 href={waLink(mensajes.servicio(s.nombre))}
                 {...externo}
-                aria-label={`${s.nombre}: consultar por WhatsApp`}
-                className={`group contenedor block py-8 md:py-11 ${derecha ? "text-right" : "text-left"}`}
+                className={`group contenedor block py-7 text-left md:py-11 ${derecha ? "md:text-right" : ""}`}
               >
-                <h3 className="titulo text-[clamp(2.6rem,8.5vw,8.5rem)] text-hueso transition-colors [overflow-wrap:anywhere] group-hover:text-rojo">
+                <h3 className="titulo text-[clamp(1.9rem,10vw,8.5rem)] text-hueso transition-colors group-hover:text-rojo">
                   {s.nombre}
                 </h3>
                 <p
-                  className={`mt-3 max-w-xl text-[16px] leading-[1.65] text-hueso-suave md:text-lg ${derecha ? "ml-auto" : ""}`}
+                  className={`mt-3 max-w-xl text-[16px] leading-[1.65] text-hueso-suave md:text-lg ${derecha ? "md:ml-auto" : ""}`}
                 >
                   {s.descripcion}
                 </p>
+                {/* El nombre accesible incluye el texto visible y aclara a dónde lleva el link. */}
+                <span className="sr-only">Consultar por WhatsApp</span>
               </a>
             </li>
           );

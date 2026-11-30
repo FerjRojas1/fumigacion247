@@ -23,6 +23,8 @@
 html {
   background: var(--color-negro);
   scroll-padding-top: var(--nav-h);
+  /* Red de seguridad: ningún elemento debería desbordar, pero si pasa no genera scroll lateral. */
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -69,15 +71,21 @@ section[id] {
   text-transform: uppercase;
   line-height: 1.04;
   letter-spacing: 0.015em;
+  overflow-wrap: normal;
+  hyphens: auto;
 }
 
 @utility etiqueta {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   line-height: 1.5;
+  @media (width >= 48rem) {
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+  }
 }
 
 /* ── Fondo de puntos difuminado ──────────────────────────── */
@@ -210,6 +218,13 @@ section[id] {
   }
 }
 
+/* Menú móvil: fade de entrada (solo con motion-safe) */
+@keyframes menu-entra {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Punto de guardia que titila */
 .titila {
   animation: titila 1.4s ease-in-out infinite;
@@ -227,11 +242,3 @@ section[id] {
   }
 }
 
-/* ── FAQ: el "+" rota al abrir ───────────────────────────── */
-details[open] .faq-mas {
-  transform: rotate(45deg);
-}
-
-summary::-webkit-details-marker {
-  display: none;
-}

@@ -1,19 +1,16 @@
 // ─────────────────────────────────────────────────────────────
 // Todo el contenido editable de la landing vive en este archivo.
-// Lo que empieza con "[PENDIENTE" se muestra en la página con un
-// marcador visible hasta que se reemplace por el dato real.
+// Los datos marcados con "TODO: dato del cliente" están vacíos a
+// propósito: mientras queden vacíos, ese elemento NO se muestra.
 // ─────────────────────────────────────────────────────────────
-
-export const PENDIENTE = "[PENDIENTE";
-export const esPendiente = (valor: string) => valor.startsWith(PENDIENTE);
 
 /** Contacto. El número se usa para WhatsApp Y para llamadas.
  *  Nunca se muestra como texto en la página: solo vive en los links
  *  (wa.me / tel:) y en los datos estructurados para Google. */
 export const contacto = {
   numero: "5491176278759", // formato internacional sin "+": 54 9 11 7627-8759
-  instagram: "[PENDIENTE: usuario]", // ej: "fumigacion247" (sin @)
-  habilitacion: "[PENDIENTE: Habilitación N°]",
+  instagram: "", // TODO: dato del cliente — usuario sin @, ej: "fumigacion247". Vacío = no se muestra el botón.
+  habilitacion: "", // TODO: dato del cliente — ej: "Habilitación N° 1234". Vacío = no se muestra.
   zona: "CABA y alrededores",
 };
 
@@ -33,7 +30,7 @@ export const seo = {
 export const mensajes = {
   general: "Hola, tengo una plaga y quiero consultar",
   servicio: (servicio: string) => `Hola, quiero consultar por ${servicio.toLowerCase()}`,
-  plaga: (plaga: string) => `Hola, tengo ${plaga.toLowerCase()}`,
+  plaga: (plaga: string) => `Hola, tengo un problema de ${plaga.toLowerCase()}`,
   presupuesto: (para: string) => `Hola, quiero pedir un presupuesto para ${para}`,
 };
 
@@ -156,7 +153,7 @@ export const nosotros = {
   titulo: ["MÁS DE 30 AÑOS", "SACANDO PLAGAS."],
   texto:
     "Tenemos más de 30 años de experiencia en fumigación y control de plagas. Trabajamos en toda la Capital Federal y alrededores, las 24 horas, los 7 días.",
-  historia: "[PENDIENTE: historia completa de la empresa]",
+  historia: "", // TODO: dato del cliente — historia completa de la empresa. Vacío = no se muestra.
   datos: [
     { valor: "CABA + GBA", label: "Zona de cobertura" },
     { valor: "24 / 7", label: "Guardia permanente" },
@@ -177,7 +174,7 @@ export const comoTrabajamos = {
 export const faq = {
   etiqueta: "Preguntas frecuentes",
   titulo: ["LO QUE NOS", "PREGUNTAN SIEMPRE."],
-  aviso: "[PENDIENTE: validar las respuestas con el cliente]",
+  // TODO: validar las respuestas con el cliente.
   items: [
     {
       pregunta: "¿Atienden de noche y los fines de semana?",
