@@ -22,7 +22,7 @@ export function Plagas() {
             <li key={p.id} className="flex min-w-0">
               {/* Toda la tarjeta es el link a WhatsApp, con mensaje que nombra la plaga. */}
               <a
-                href={waLink(mensajes.plaga(p.nombre))}
+                href={waLink(mensajes.plaga(p.nombre, p.emoji))}
                 {...externo}
                 className={`${tarjeta} border-grafito bg-carbon hover:border-rojo lg:min-h-[25rem]`}
               >
@@ -48,7 +48,7 @@ export function Plagas() {
           {/* 7 plagas + esta = 8: ocupa el hueco que queda al lado de la última (2×4 en móvil, 4×2 en desktop). */}
           <li className="flex min-w-0">
             <a
-              href={waLink(mensajes.general)}
+              href={waLink(mensajes.otraPlaga)}
               {...externo}
               className={`${tarjeta} border-rojo bg-rojo text-negro hover:bg-[#ff4b3f] lg:min-h-[25rem]`}
             >

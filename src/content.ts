@@ -32,11 +32,14 @@ export const seo = {
   description: `${marca.nombre}: fumigaciones, desinsectaciones, desratizaciones y limpieza de tanques en CABA y alrededores. Guardia las 24 horas, los 7 días. Escribinos por WhatsApp o llamanos.`,
 };
 
+/** Mensajes prearmados de WhatsApp. Cada uno termina con un emoji referido a la consulta;
+ *  los emojis de servicios, plagas y presupuestos están en el campo `emoji` de cada ítem. */
 export const mensajes = {
-  general: "Hola, tengo una plaga y quiero consultar",
-  servicio: (servicio: string) => `Hola, quiero consultar por ${servicio.toLowerCase()}`,
-  plaga: (plaga: string) => `Hola, tengo un problema de ${plaga.toLowerCase()}`,
-  presupuesto: (para: string) => `Hola, quiero pedir un presupuesto para ${para}`,
+  general: "Hola, tengo una plaga y quiero consultar 🐛",
+  otraPlaga: "Hola, tengo otra plaga y te mando una foto 📸",
+  servicio: (servicio: string, emoji: string) => `Hola, quiero consultar por ${servicio.toLowerCase()} ${emoji}`,
+  plaga: (plaga: string, emoji: string) => `Hola, tengo un problema de ${plaga.toLowerCase()} ${emoji}`,
+  presupuesto: (para: string, emoji: string) => `Hola, quiero pedir un presupuesto para ${para} ${emoji}`,
 };
 
 export const nav = [
@@ -83,21 +86,23 @@ export const servicios = {
   etiqueta: "Servicios",
   publico: "Para hogares, empresas y consorcios",
   items: [
-    { nombre: "Fumigaciones", descripcion: "Tratamiento integral para casas, comercios y edificios." },
+    { nombre: "Fumigaciones", emoji: "💨", descripcion: "Tratamiento integral para casas, comercios y edificios." },
     {
       nombre: "Fumigaciones ecológicas",
+      emoji: "♻️",
       descripcion: "Productos de bajo impacto para ambientes con chicos, mascotas o alimentos.",
       acento: "verde",
     },
-    { nombre: "Desinsectaciones", descripcion: "Cucarachas, hormigas, pulgas, chinches y otros insectos." },
-    { nombre: "Desratizaciones", descripcion: "Ratas y ratones: cebos, tramperas y cierre de accesos." },
-    { nombre: "Control de plagas", descripcion: "Planes preventivos con visitas periódicas y certificado." },
+    { nombre: "Desinsectaciones", emoji: "🐜", descripcion: "Cucarachas, hormigas, pulgas, chinches y otros insectos." },
+    { nombre: "Desratizaciones", emoji: "🐀", descripcion: "Ratas y ratones: cebos, tramperas y cierre de accesos." },
+    { nombre: "Control de plagas", emoji: "🛡️", descripcion: "Planes preventivos con visitas periódicas y certificado." },
     {
       nombre: "Limpieza de tanques de agua",
+      emoji: "💧",
       descripcion: "Limpieza y desinfección para casas, comercios y consorcios.",
       acento: "celeste",
     },
-  ] as { nombre: string; descripcion: string; acento?: AcentoServicio }[],
+  ] as { nombre: string; emoji: string; descripcion: string; acento?: AcentoServicio }[],
 };
 
 export const fraseMarca = {
@@ -111,14 +116,15 @@ export const plagas = {
   texto: "Cada plaga tiene su método. Elegí la tuya y escribinos: te respondemos a cualquier hora.",
   cta: "Consultar",
   items: [
-    { id: "cucaracha", nombre: "Cucarachas", escala: 0.7, linea: "Gel y cebos en grietas, cocina y baños." },
-    { id: "rata", nombre: "Ratas", escala: 0.76, linea: "Cebos, tramperas y cierre de accesos." },
-    { id: "chinche", nombre: "Chinches", escala: 0.7, linea: "Colchones, camas, muebles y ambientes." },
-    { id: "pulga", nombre: "Pulgas", escala: 0.74, linea: "Pisos, alfombras y zonas de mascotas." },
-    { id: "avispa", nombre: "Avispas", escala: 0.74, linea: "Retiro del avispero sin que te expongas." },
-    { id: "abeja", nombre: "Abejas", escala: 0.74, linea: "Manejo seguro del enjambre." },
-    { id: "murcielago", nombre: "Murciélagos", escala: 0.82, linea: "Retiro de la colonia y cierre de accesos." },
-  ] satisfies { id: PlagaId; nombre: string; escala: number; linea: string }[],
+    // Chinches, pulgas y avispas no tienen emoji propio: se usa el más cercano.
+    { id: "cucaracha", nombre: "Cucarachas", emoji: "🪳", escala: 0.7, linea: "Gel y cebos en grietas, cocina y baños." },
+    { id: "rata", nombre: "Ratas", emoji: "🐀", escala: 0.76, linea: "Cebos, tramperas y cierre de accesos." },
+    { id: "chinche", nombre: "Chinches", emoji: "🛏️", escala: 0.7, linea: "Colchones, camas, muebles y ambientes." },
+    { id: "pulga", nombre: "Pulgas", emoji: "🐾", escala: 0.74, linea: "Pisos, alfombras y zonas de mascotas." },
+    { id: "avispa", nombre: "Avispas", emoji: "🐝", escala: 0.74, linea: "Retiro del avispero sin que te expongas." },
+    { id: "abeja", nombre: "Abejas", emoji: "🍯", escala: 0.74, linea: "Manejo seguro del enjambre." },
+    { id: "murcielago", nombre: "Murciélagos", emoji: "🦇", escala: 0.82, linea: "Retiro de la colonia y cierre de accesos." },
+  ] satisfies { id: PlagaId; nombre: string; emoji: string; escala: number; linea: string }[],
   otra: {
     titulo: "¿OTRA PLAGA?",
     texto: "Contanos qué ves y mandanos una foto. Te decimos qué hacer.",
@@ -137,6 +143,7 @@ export const paraQuien = {
       subtitulo: "Hogares",
       texto: "Casas y departamentos. Vamos cuando lo necesitás, también de noche y los fines de semana.",
       presupuestoPara: "mi casa",
+      emoji: "🏠",
     },
     {
       icono: "local",
@@ -145,6 +152,7 @@ export const paraQuien = {
       texto:
         "Gastronomía, locales, oficinas y depósitos. Trabajamos sin frenar tu negocio y te dejamos el certificado.",
       presupuestoPara: "mi empresa",
+      emoji: "🏪",
     },
     {
       icono: "edificio",
@@ -152,6 +160,7 @@ export const paraQuien = {
       subtitulo: "Edificios y administraciones",
       texto: "Planes periódicos para espacios comunes y limpieza de tanques de agua.",
       presupuestoPara: "un consorcio",
+      emoji: "🏢",
     },
   ] as const,
 };

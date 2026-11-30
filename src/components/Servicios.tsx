@@ -25,7 +25,7 @@ export function Servicios() {
           return (
             <li key={s.nombre} className="border-t border-grafito">
               <a
-                href={waLink(mensajes.servicio(s.nombre))}
+                href={waLink(mensajes.servicio(s.nombre, s.emoji))}
                 {...externo}
                 className={`group contenedor block py-7 text-left md:py-11 ${derecha ? "md:text-right" : ""}`}
               >

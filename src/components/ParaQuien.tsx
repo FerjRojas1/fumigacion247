@@ -23,7 +23,7 @@ export function ParaQuien() {
                 <p className="etiqueta mt-1 text-rojo">{item.subtitulo}</p>
                 <p className="mt-5 text-[16px] leading-[1.7] text-hueso-suave">{item.texto}</p>
                 <BotonWhatsApp
-                  mensaje={mensajes.presupuesto(item.presupuestoPara)}
+                  mensaje={mensajes.presupuesto(item.presupuestoPara, item.emoji)}
                   variante="borde"
                   ariaLabel={`Pedir presupuesto para ${item.titulo.toLowerCase()} por WhatsApp`}
                   className="mt-8 max-w-full self-start max-[359px]:px-4 max-[359px]:text-[14px]"
