@@ -1,4 +1,4 @@
-# Jack Black · Fumigación 24/7 — Landing
+# Jack Black · Fumigaciones 24/7 — Landing
 
 Página única hecha con Next.js (App Router) + TypeScript + Tailwind CSS. Se exporta como sitio estático y no tiene backend.
 

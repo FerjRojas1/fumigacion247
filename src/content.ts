@@ -9,7 +9,8 @@
  *  (wa.me / tel:) y en los datos estructurados para Google. */
 export const contacto = {
   numero: "5491176278759", // formato internacional sin "+": 54 9 11 7627-8759
-  instagram: "", // TODO: dato del cliente — usuario sin @, ej: "fumigacion247". Vacío = no se muestra el botón.
+  instagram: "jackblackfumigaciones247", // usuario sin @. Vacío = no se muestra el botón.
+  tiktok: "jackblackfumigaciones247", // usuario sin @. Vacío = no se muestra el botón.
   habilitacion: "", // TODO: dato del cliente — ej: "Habilitación N° 1234". Vacío = no se muestra.
   zona: "CABA y alrededores",
 };
@@ -24,7 +25,7 @@ export const siteUrl =
 /** Marca: el nombre va en hueso y el eslogan, en rojo. */
 export const marca = {
   nombre: "Jack Black",
-  eslogan: "Fumigación 24/7",
+  eslogan: "Fumigaciones 24/7",
 };
 
 export const seo = {
@@ -52,7 +53,7 @@ export const hero = {
   etiqueta: " Control de plagas · CABA y alrededores",
   titulo: [marca.nombre.toUpperCase(), marca.eslogan.toUpperCase()], // [marca en hueso, eslogan en rojo]
   bajada:
-    "Las plagas aparecen a cualquier hora. Nosotros también. Cucarachas, ratas, chinches, avispas y más.",
+    "Las plagas aparecen a cualquier hora. Nosotros también.",
   ctaWhatsapp: "Escribinos por WhatsApp",
   ctaLlamar: "Llamar ahora",
   guardia: "Guardia activa · Día y noche",
@@ -61,22 +62,34 @@ export const hero = {
 export type PlagaId = "cucaracha" | "rata" | "chinche" | "pulga" | "avispa" | "abeja" | "murcielago";
 export const tramaPlaga = (id: PlagaId) => `/trama/plagas/trama-${id}.webp`;
 
-/** Plagas animadas del hero. `a`: ángulo desde donde llegan; `near`: distancia de frenado. */
+/** Animación del hero: las plagas van de a una hacia "JACK BLACK", huelen, la onda roja
+ *  las espanta y huyen. Cada plaga tiene un turno de `heroTurnoSegundos`; el ciclo completo
+ *  dura turnos × cantidad de plagas y se repite. Podés reordenar, sacar o sumar plagas.
+ *  - `modo`: "camina" (vista de arriba, mira al título y gira al huir), "rata" (de perfil,
+ *    entra por la derecha) o "vuelo" (murciélago: entra en diagonal desde arriba a la izquierda).
+ *  - `a`: ángulo de llegada para "camina" (90 = izquierda, 180 = arriba, 270 = derecha,
+ *    135 = arriba-izquierda, 225 = arriba-derecha).
+ *  - `borde`: distancia desde el centro del título hasta donde frena (sin contar su tamaño). */
+export const heroTurnoSegundos = 5;
+
+const bordeLateral = "min(40vw, 30.5rem)"; // mitad del ancho de "JACK BLACK"
+const bordeArriba = "min(14vw, 10.5rem)"; // mitad del alto del título
+const bordeDiagonal = "min(20vw, 15rem)";
+
 export const heroPlagas: {
   plaga: PlagaId;
-  a: number;
-  near: string;
+  modo: "camina" | "rata" | "vuelo";
+  a?: number;
+  borde: string;
   size: number;
-  delay: number;
 }[] = [
-  { plaga: "cucaracha", a: 200, near: "clamp(150px, 20vw, 250px)", size: 110, delay: 0 },
-  { plaga: "chinche", a: 130, near: "clamp(170px, 30vw, 380px)", size: 92, delay: 0.35 },
-  { plaga: "avispa", a: 250, near: "clamp(170px, 34vw, 460px)", size: 118, delay: 0.7 },
-  { plaga: "cucaracha", a: 60, near: "clamp(170px, 30vw, 400px)", size: 104, delay: 0.2 },
-  { plaga: "abeja", a: 300, near: "clamp(170px, 31vw, 420px)", size: 104, delay: 0.9 },
-  { plaga: "murcielago", a: 90, near: "clamp(180px, 36vw, 500px)", size: 150, delay: 0.5 },
-  { plaga: "chinche", a: 20, near: "clamp(150px, 20vw, 260px)", size: 84, delay: 1.1 },
-  { plaga: "cucaracha", a: 335, near: "clamp(160px, 26vw, 330px)", size: 96, delay: 0.45 },
+  { plaga: "rata", modo: "rata", borde: bordeLateral, size: 130 },
+  { plaga: "murcielago", modo: "vuelo", borde: bordeDiagonal, size: 150 },
+  { plaga: "cucaracha", modo: "camina", a: 90, borde: bordeLateral, size: 110 },
+  { plaga: "avispa", modo: "camina", a: 225, borde: bordeDiagonal, size: 112 },
+  { plaga: "chinche", modo: "camina", a: 180, borde: bordeArriba, size: 96 },
+  { plaga: "abeja", modo: "camina", a: 135, borde: bordeDiagonal, size: 104 },
+  { plaga: "pulga", modo: "camina", a: 270, borde: bordeLateral, size: 96 },
 ];
 
 /** Color del título del servicio al pasar el puntero. Por defecto, rojo. */

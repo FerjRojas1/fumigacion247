@@ -1,8 +1,7 @@
 import { cacheLife } from "next/cache";
-import { contacto, footer, mensajes } from "@/content";
-import { externo } from "@/lib/links";
-import { BotonLlamar, BotonWhatsApp } from "./ui/Accion";
-import { IconInstagram } from "./ui/Icons";
+import { contacto, footer } from "@/content";
+import { externo, instagramLink, tiktokLink } from "@/lib/links";
+import { IconInstagram, IconTikTok } from "./ui/Icons";
 import { LogoMark } from "./ui/LogoMark";
 
 async function anioActual() {
@@ -11,14 +10,14 @@ async function anioActual() {
   return new Date().getFullYear();
 }
 
-const botonBorde =
-  "inline-flex min-h-12 items-center gap-2.5 rounded-full border border-grafito px-5 text-[15px] font-semibold text-hueso transition-colors hover:border-ceniza";
+const botonRed =
+  "grid size-12 place-items-center rounded-full border border-grafito text-hueso transition-colors hover:border-ceniza hover:bg-white/5";
 
 export async function Footer() {
   const anio = await anioActual();
 
   return (
-    <footer className="pb-24 lg:pb-0">
+    <footer className="pb-24 min-[1360px]:pb-0">
       <div className="contenedor flex flex-col gap-10 py-14 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-4">
           <LogoMark size={64} />
@@ -31,24 +30,17 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex gap-3">
           {contacto.instagram && (
-            <a
-              href={`https://instagram.com/${contacto.instagram}`}
-              {...externo}
-              aria-label="Seguinos en Instagram"
-              className={botonBorde}
-            >
-              <IconInstagram />
-              Instagram
+            <a href={instagramLink()} {...externo} aria-label="Seguinos en Instagram" className={botonRed}>
+              <IconInstagram width={24} height={24} />
             </a>
           )}
-          <BotonWhatsApp mensaje={mensajes.general} variante="borde" ariaLabel="Escribinos por WhatsApp" className="px-5">
-            WhatsApp
-          </BotonWhatsApp>
-          <BotonLlamar variante="borde" ariaLabel="Llamar por teléfono" className="px-5">
-            Llamar
-          </BotonLlamar>
+          {contacto.tiktok && (
+            <a href={tiktokLink()} {...externo} aria-label="Seguinos en TikTok" className={botonRed}>
+              <IconTikTok width={21} height={21} />
+            </a>
+          )}
         </div>
       </div>
 

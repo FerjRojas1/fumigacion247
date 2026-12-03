@@ -1,4 +1,5 @@
 import { contacto, faq, marca, seo, siteUrl } from "@/content";
+import { instagramLink, tiktokLink } from "@/lib/links";
 
 const negocio = {
   "@context": "https://schema.org",
@@ -11,6 +12,7 @@ const negocio = {
   image: `${siteUrl}/opengraph-image.png`,
   // El número no se muestra en la página, pero sí se informa a los buscadores.
   telephone: `+${contacto.numero}`,
+  sameAs: [contacto.instagram && instagramLink(), contacto.tiktok && tiktokLink()].filter(Boolean),
   areaServed: [
     { "@type": "City", name: "Ciudad Autónoma de Buenos Aires" },
     { "@type": "AdministrativeArea", name: "Gran Buenos Aires" },

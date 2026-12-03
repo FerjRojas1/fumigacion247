@@ -21,10 +21,10 @@ export function FaqItem({ pregunta, respuesta }: { pregunta: string; respuesta: 
           className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-6 py-5 text-left text-[18px] font-medium text-hueso"
         >
           {pregunta}
-          {/* En < lg deja lugar al WhatsApp flotante para que nunca tape el "+". */}
+          {/* En < 1360px deja lugar al WhatsApp flotante para que nunca tape el "+". */}
           <span
             aria-hidden="true"
-            className={`font-display mr-14 shrink-0 text-4xl leading-none font-black text-rojo transition-transform duration-200 motion-reduce:transition-none lg:mr-0 ${abierto ? "rotate-45" : ""}`}
+            className={`font-display mr-14 shrink-0 text-4xl leading-none font-black text-rojo transition-transform duration-200 motion-reduce:transition-none min-[1360px]:mr-0 ${abierto ? "rotate-45" : ""}`}
           >
             +
           </span>

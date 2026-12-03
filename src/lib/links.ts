@@ -9,5 +9,9 @@ export const waLink = (mensaje: string) =>
 /** Link de llamada (mismo número que WhatsApp). */
 export const telLink = () => `tel:+${contacto.numero}`;
 
-/** Atributos para abrir WhatsApp en pestaña nueva. */
+/** Perfiles en redes (usuario sin @ en content.ts). */
+export const instagramLink = () => `https://www.instagram.com/${contacto.instagram}`;
+export const tiktokLink = () => `https://www.tiktok.com/@${contacto.tiktok}`;
+
+/** Atributos para abrir links externos (WhatsApp, redes) en pestaña nueva. */
 export const externo = { target: "_blank", rel: "noopener" } as const;
