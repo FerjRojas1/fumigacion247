@@ -13,6 +13,7 @@ export const contacto = {
   tiktok: "jackblackfumigaciones247", // usuario sin @. Vacío = no se muestra el botón.
   habilitacion: "", // TODO: dato del cliente — ej: "Habilitación N° 1234". Vacío = no se muestra.
   zona: "CABA y alrededores",
+  direccion: { calle: "Larrea 786", barrio: "Balvanera", ciudad: "CABA" },
 };
 
 /** URL pública del sitio (para Open Graph y JSON-LD). Definila en Vercel con NEXT_PUBLIC_SITE_URL. */
@@ -232,6 +233,10 @@ export const cierre = {
   texto: "Escribinos y vamos. Día y noche, en CABA y alrededores.",
   ctaWhatsapp: "WhatsApp",
   ctaLlamar: "Llamar",
+};
+
+export const ubicacion = {
+  etiqueta: "Dónde estamos",
 };
 
 export const footer = {

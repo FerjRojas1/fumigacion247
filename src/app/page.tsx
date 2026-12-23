@@ -10,6 +10,7 @@ import { Nosotros } from "@/components/Nosotros";
 import { ParaQuien } from "@/components/ParaQuien";
 import { Plagas } from "@/components/Plagas";
 import { Servicios } from "@/components/Servicios";
+import { Ubicacion } from "@/components/Ubicacion";
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
         <Nosotros />
         <FAQ />
         <Cierre />
+        <Ubicacion />
       </main>
       <Footer />
       <FloatingWhatsApp />

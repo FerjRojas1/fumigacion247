@@ -12,6 +12,12 @@ const negocio = {
   image: `${siteUrl}/opengraph-image.png`,
   // El número no se muestra en la página, pero sí se informa a los buscadores.
   telephone: `+${contacto.numero}`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: contacto.direccion.calle,
+    addressLocality: `${contacto.direccion.barrio}, ${contacto.direccion.ciudad}`,
+    addressCountry: "AR",
+  },
   sameAs: [contacto.instagram && instagramLink(), contacto.tiktok && tiktokLink()].filter(Boolean),
   areaServed: [
     { "@type": "City", name: "Ciudad Autónoma de Buenos Aires" },
