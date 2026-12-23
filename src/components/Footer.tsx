@@ -17,7 +17,7 @@ export async function Footer() {
   const anio = await anioActual();
 
   return (
-    <footer className="pb-24 min-[1360px]:pb-0">
+    <footer className="pb-[env(safe-area-inset-bottom)]">
       <div className="contenedor flex flex-col gap-10 py-14 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-4">
           <LogoMark size={64} />

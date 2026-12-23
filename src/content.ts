@@ -98,6 +98,7 @@ export type AcentoServicio = "rojo" | "verde" | "celeste";
 export const servicios = {
   etiqueta: "Servicios",
   publico: "Para hogares, empresas y consorcios",
+  cta: "Consultar",
   items: [
     { nombre: "Fumigaciones", emoji: "💨", descripcion: "Tratamiento integral para casas, comercios y edificios." },
     {

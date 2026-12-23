@@ -13,7 +13,7 @@ export function Cierre() {
         className="puntos puntos-rojos absolute inset-0 -z-10 [--dots-mask:linear-gradient(to_top,#000_0%,transparent_75%)]"
       />
       <div className="contenedor flex flex-col items-center py-16 text-center md:py-36">
-        <h2 id="cierre-titulo" className="titulo text-[clamp(3rem,9vw,7.5rem)]">
+        <h2 id="cierre-titulo" className="titulo text-[clamp(2rem,11vw,7.5rem)] md:text-[clamp(3rem,9vw,7.5rem)]">
           <span className="block text-hueso">{cierre.titulo[0]}</span>
           <span className="block text-rojo">{cierre.titulo[1]}</span>
         </h2>

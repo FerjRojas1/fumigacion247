@@ -21,13 +21,14 @@ export function Servicios() {
       <ul>
         {servicios.items.map((s, i) => {
           // En móvil todo alineado a la izquierda; la alternancia es solo desde md.
+          // El padding extra (< 1360px) evita que el WhatsApp flotante tape los títulos de la derecha.
           const derecha = i % 2 === 1;
           return (
             <li key={s.nombre} className="border-t border-grafito">
               <a
                 href={waLink(mensajes.servicio(s.nombre, s.emoji))}
                 {...externo}
-                className={`group contenedor block py-7 text-left md:py-11 ${derecha ? "md:text-right" : ""}`}
+                className={`group contenedor block py-7 text-left md:py-11 ${derecha ? "md:text-right md:max-[1359.98px]:pr-24" : ""}`}
               >
                 <h3 className={`titulo text-[clamp(1.9rem,10vw,8.5rem)] text-hueso transition-colors ${acentos[s.acento ?? "rojo"]}`}>
                   {s.nombre}
@@ -37,8 +38,14 @@ export function Servicios() {
                 >
                   {s.descripcion}
                 </p>
-                {/* El nombre accesible incluye el texto visible y aclara a dónde lleva el link. */}
-                <span className="sr-only">Consultar por WhatsApp</span>
+                {/* Visible en móvil y tablets (también acostadas). En escritorio con mouse, el hover del título ya indica que es un link. */}
+                <span className="etiqueta mt-4 block text-rojo lg:pointer-fine:sr-only">
+                  {servicios.cta}
+                  <span className="sr-only"> por WhatsApp</span>{" "}
+                  <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">
+                    →
+                  </span>
+                </span>
               </a>
             </li>
           );
