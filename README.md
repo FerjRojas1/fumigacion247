@@ -53,5 +53,12 @@ Se cargan con `next/font` y quedan alojadas en el mismo sitio, sin pedidos a Goo
 
 1. Subí esta carpeta (`landing/`) a un repositorio de GitHub.
 2. En [vercel.com](https://vercel.com), elegí **Add New → Project** e importá el repositorio. Si el repositorio incluye otras carpetas, poné `landing` en **Root Directory**.
-3. En **Environment Variables** agregá `NEXT_PUBLIC_SITE_URL` con el dominio final (por ejemplo `https://fumigacion247.com.ar`). Se usa para la vista previa en redes y para los datos de Google.
+3. En **Environment Variables** agregá `NEXT_PUBLIC_SITE_URL` con el dominio final (por ejemplo `https://fumigacion247.com.ar`). Se usa para la vista previa en redes y para los datos de Google. Si no se define, en producción se usa `https://www.jackblackfumigaciones24hs.com`.
+   Para verificar el sitio en Google Search Console, agregá también `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` con el código que te da Search Console (solo el valor de `content`).
 4. Tocá **Deploy**. Cada push a la rama principal publica una nueva versión.
+
+## SEO
+
+- **Páginas por plaga y por servicio:** `/plagas/...` y `/servicios/...`. Sus textos están en `paginasPlagas` y `paginasServicios`, dentro de `content.ts`. Para sumar una página, agregá un objeto a esa lista: aparece sola en el sitemap, en los links y en los datos para Google.
+- **Zonas:** `zonas` en `content.ts` (se muestran en "Dónde estamos").
+- `robots.txt` y `sitemap.xml` se generan solos (`src/app/robots.ts` y `src/app/sitemap.ts`).

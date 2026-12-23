@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { hero, mensajes, nav } from "@/content";
@@ -54,14 +55,14 @@ export function MobileMenu() {
         <ul className="flex flex-col">
           {nav.map((item, i) => (
             <li key={item.href} className="border-b border-grafito">
-              <a
+              <Link
                 ref={i === 0 ? primerLinkRef : undefined}
                 href={item.href}
                 onClick={() => setAbierto(false)}
                 className="titulo flex min-h-18 items-center text-[clamp(2.5rem,13vw,3.5rem)] text-hueso transition-colors hover:text-rojo"
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

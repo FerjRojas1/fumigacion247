@@ -1,5 +1,6 @@
-import { mensajes, servicios, type AcentoServicio } from "@/content";
+import { mensajes, paginasServicios, rutaServicio, servicios, type AcentoServicio } from "@/content";
 import { externo, waLink } from "@/lib/links";
+import { Enlaces } from "./ui/Enlaces";
 
 /** Clases completas (no armadas con template) para que Tailwind las detecte. */
 const acentos: Record<AcentoServicio, string> = {
@@ -51,6 +52,18 @@ export function Servicios() {
           );
         })}
       </ul>
+
+      <nav aria-labelledby="servicios-mas-info" className="border-t border-grafito">
+        <div className="contenedor py-10 md:py-14">
+          <h3 id="servicios-mas-info" className="etiqueta text-ceniza">
+            {servicios.masInfo}
+          </h3>
+          <Enlaces
+            enlaces={paginasServicios.map((p) => ({ nombre: p.nombre, href: rutaServicio(p.slug) }))}
+            className="mt-4"
+          />
+        </div>
+      </nav>
     </section>
   );
 }

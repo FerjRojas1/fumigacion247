@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, IBM_Plex_Mono, Inter } from "next/font/google";
 import { marca, seo, siteUrl } from "@/content";
+import { openGraphBase } from "@/lib/metadata";
 import "./globals.css";
 
 // "Big Shoulders Display" hoy se publica como "Big Shoulders" con eje de tamaño óptico:
@@ -26,20 +27,24 @@ const inter = Inter({
   display: "swap",
 });
 
+const verificacionGoogle = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: seo.title,
+  // Las páginas internas definen solo su título; la plantilla le suma la marca.
+  title: { default: seo.title, template: `%s · ${seo.sufijo}` },
   description: seo.description,
+  applicationName: `${marca.nombre} ${marca.eslogan}`,
   alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   openGraph: {
-    type: "website",
-    locale: "es_AR",
-    siteName: `${marca.nombre} · ${marca.eslogan}`,
+    ...openGraphBase,
     title: seo.title,
     description: seo.description,
     url: "/",
   },
   twitter: { card: "summary_large_image", title: seo.title, description: seo.description },
+  ...(verificacionGoogle && { verification: { google: verificacionGoogle } }),
 };
 
 export const viewport: Viewport = {

@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { contacto, footer } from "@/content";
+import { contacto, footer, paginasPlagas, paginasServicios, rutaPlaga, rutaServicio } from "@/content";
 import { externo, instagramLink, tiktokLink } from "@/lib/links";
 import { IconInstagram, IconTikTok } from "./ui/Icons";
 import { LogoMark } from "./ui/LogoMark";
@@ -43,6 +44,28 @@ export async function Footer() {
           )}
         </div>
       </div>
+
+      <nav aria-label="Plagas y servicios" className="border-t border-grafito">
+        <div className="contenedor grid gap-8 py-10 sm:grid-cols-2">
+          {[
+            { titulo: footer.servicios, enlaces: paginasServicios.map((p) => ({ nombre: p.nombre, href: rutaServicio(p.slug) })) },
+            { titulo: footer.plagas, enlaces: paginasPlagas.map((p) => ({ nombre: p.nombre, href: rutaPlaga(p.slug) })) },
+          ].map((grupo) => (
+            <div key={grupo.titulo}>
+              <p className="etiqueta text-ceniza">{grupo.titulo}</p>
+              <ul className="mt-4 flex flex-col">
+                {grupo.enlaces.map((e) => (
+                  <li key={e.href}>
+                    <Link href={e.href} className="inline-flex min-h-10 items-center text-[15px] text-hueso-suave transition-colors hover:text-hueso">
+                      {e.nombre}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </nav>
 
       <div className="border-t border-grafito">
         <div className="contenedor flex flex-col gap-3 py-6 text-[13px] text-ceniza sm:flex-row sm:items-center sm:justify-between">

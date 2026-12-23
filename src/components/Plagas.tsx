@@ -1,5 +1,6 @@
-import { mensajes, plagas } from "@/content";
+import { mensajes, paginasPlagas, plagas, rutaPlaga } from "@/content";
 import { externo, waLink } from "@/lib/links";
+import { Enlaces } from "./ui/Enlaces";
 import { PlagaRing } from "./ui/PlagaRing";
 import { Etiqueta, Titulo } from "./ui/Textos";
 
@@ -63,6 +64,16 @@ export function Plagas() {
             </a>
           </li>
         </ul>
+
+        <nav aria-labelledby="plagas-mas-info" className="mt-10 md:mt-14">
+          <h3 id="plagas-mas-info" className="etiqueta text-ceniza">
+            {plagas.masInfo}
+          </h3>
+          <Enlaces
+            enlaces={paginasPlagas.map((p) => ({ nombre: p.nombre, href: rutaPlaga(p.slug) }))}
+            className="mt-4"
+          />
+        </nav>
       </div>
     </section>
   );
