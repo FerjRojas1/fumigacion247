@@ -1,20 +1,34 @@
 import { contacto, ubicacion } from "@/content";
 
-/** Franja breve con la dirección de la empresa, entre el cierre y el footer. */
+/** Franja con la dirección de la empresa y el mapa de referencia, entre el cierre y el footer. */
 export function Ubicacion() {
   const { calle, barrio, ciudad } = contacto.direccion;
+  const consulta = encodeURIComponent(`${calle}, ${barrio}, ${ciudad}, Argentina`);
   return (
     <section aria-labelledby="ubicacion-titulo" className="border-b border-grafito">
-      <div className="contenedor flex flex-col gap-4 py-12 md:flex-row md:items-center md:justify-between md:gap-8 md:py-14">
-        <h2 id="ubicacion-titulo" className="etiqueta text-rojo">
-          {ubicacion.etiqueta}
-        </h2>
-        <address className="not-italic md:text-right">
-          <span className="titulo block text-[clamp(2.25rem,6vw,3.5rem)] text-hueso">{calle}</span>
-          <span className="mt-1 block text-[17px] leading-[1.7] text-hueso-suave">
-            {barrio}, {ciudad}
-          </span>
-        </address>
+      <div className="contenedor flex flex-col gap-8 py-12 md:grid md:grid-cols-[1fr_1.4fr] md:items-center md:gap-12 md:py-16">
+        <div>
+          <h2 id="ubicacion-titulo" className="etiqueta text-rojo">
+            {ubicacion.etiqueta}
+          </h2>
+          <address className="mt-4 not-italic">
+            <span className="titulo block text-[clamp(2.25rem,6vw,3.5rem)] text-hueso">{calle}</span>
+            <span className="mt-1 block text-[17px] leading-[1.7] text-hueso-suave">
+              {barrio}, {ciudad}
+            </span>
+          </address>
+          <p className="mt-4 max-w-sm text-[17px] leading-[1.7] text-hueso-suave">{ubicacion.aclaracion}</p>
+        </div>
+        <div className="mapa-oscuro aspect-[4/3] w-full overflow-hidden border border-grafito md:aspect-[16/10]">
+          <iframe
+            src={`https://www.google.com/maps?q=${consulta}&output=embed`}
+            title={ubicacion.mapaTitulo}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+            className="h-full w-full border-0"
+          />
+        </div>
       </div>
     </section>
   );

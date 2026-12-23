@@ -237,6 +237,8 @@ export const cierre = {
 
 export const ubicacion = {
   etiqueta: "Dónde estamos",
+  aclaracion: `Es nuestra base: el servicio lo hacemos a domicilio en ${contacto.zona}.`,
+  mapaTitulo: `Mapa de la ubicación de ${marca.nombre}`,
 };
 
 export const footer = {
