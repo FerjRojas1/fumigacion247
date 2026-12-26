@@ -9,7 +9,6 @@ import {
   rutaServicio,
   seo,
   siteUrl,
-  zonas,
   type PaginaDetalle,
 } from "@/content";
 import { instagramLink, tiktokLink } from "@/lib/links";
@@ -48,7 +47,6 @@ const negocio = {
   areaServed: [
     { "@type": "City", name: "Ciudad Autónoma de Buenos Aires" },
     { "@type": "AdministrativeArea", name: "Gran Buenos Aires" },
-    ...zonas.caba.map((name) => ({ "@type": "Place", name: `${name}, CABA` })),
   ],
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",

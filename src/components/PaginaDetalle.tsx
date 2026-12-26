@@ -5,7 +5,6 @@ import { FloatingWhatsApp } from "./FloatingWhatsApp";
 import { Footer } from "./Footer";
 import { JsonLdDetalle } from "./JsonLd";
 import { Navbar } from "./Navbar";
-import { BotonLlamar, BotonWhatsApp } from "./ui/Accion";
 import { Enlaces, type Enlace } from "./ui/Enlaces";
 import { PlagaRing } from "./ui/PlagaRing";
 import { Etiqueta } from "./ui/Textos";
@@ -18,13 +17,13 @@ type Props = {
   seccion: string;
   /** Ancla de la sección en la home, por ejemplo /#plagas. */
   seccionHref: string;
-  mensaje: string;
   /** Links a las otras páginas del mismo tipo (enlazado interno). */
   relacionadas: { titulo: string; enlaces: Enlace[] };
 };
 
-/** Página de una plaga o un servicio: H1 con la búsqueda, texto propio, FAQ y CTA. */
-export function PaginaDetalle({ pagina, ruta, seccion, seccionHref, mensaje, relacionadas }: Props) {
+/** Página de una plaga o un servicio: H1 con la búsqueda, texto propio, FAQ y links a las otras.
+ *  Sin botones propios: el contacto queda en el WhatsApp flotante y el "Llamanos" del navbar. */
+export function PaginaDetalle({ pagina, ruta, seccion, seccionHref, relacionadas }: Props) {
   return (
     <>
       <JsonLdDetalle pagina={pagina} ruta={ruta} seccion={seccion} />
@@ -60,15 +59,7 @@ export function PaginaDetalle({ pagina, ruta, seccion, seccionHref, mensaje, rel
                   <span className="block text-rojo">{pagina.h1[1]}</span>
                 </h1>
                 <p className="mt-6 max-w-2xl text-[17px] leading-[1.75] text-hueso-suave md:text-lg">{pagina.intro}</p>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <BotonWhatsApp mensaje={mensaje} ariaLabel="Escribinos por WhatsApp" className="min-h-14 px-8 text-[17px]">
-                    {detalle.ctaWhatsapp}
-                  </BotonWhatsApp>
-                  <BotonLlamar variante="borde" ariaLabel="Llamar ahora por teléfono" className="min-h-14 px-8 text-[17px]">
-                    {detalle.ctaLlamar}
-                  </BotonLlamar>
-                </div>
-                <p className="etiqueta mt-6 flex items-center gap-2.5 text-ceniza">
+                <p className="etiqueta mt-8 flex items-center gap-2.5 text-ceniza">
                   <span aria-hidden="true" className="titila size-2 rounded-full bg-rojo" />
                   {detalle.guardia}
                 </p>
@@ -122,15 +113,6 @@ export function PaginaDetalle({ pagina, ruta, seccion, seccionHref, mensaje, rel
               <span id="detalle-relacionadas">{relacionadas.titulo}</span>
             </Etiqueta>
             <Enlaces enlaces={relacionadas.enlaces} className="mt-6" />
-            <p className="mt-12 max-w-xl text-[17px] leading-[1.75] text-hueso-suave">{detalle.cierre}</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <BotonWhatsApp mensaje={mensaje} ariaLabel="Escribinos por WhatsApp" className="min-h-14 px-8 text-[17px]">
-                {detalle.ctaWhatsapp}
-              </BotonWhatsApp>
-              <BotonLlamar variante="hueso" ariaLabel="Llamar ahora por teléfono" className="min-h-14 px-8 text-[17px]">
-                {detalle.ctaLlamar}
-              </BotonLlamar>
-            </div>
           </div>
         </section>
       </main>

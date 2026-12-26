@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, IBM_Plex_Mono, Inter } from "next/font/google";
+import { ScrollAlInicio } from "@/components/ScrollAlInicio";
 import { marca, seo, siteUrl } from "@/content";
 import { openGraphBase } from "@/lib/metadata";
 import "./globals.css";
@@ -54,8 +55,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-AR" className={`${bigShoulders.variable} ${plexMono.variable} ${inter.variable} antialiased`}>
-      <body>{children}</body>
+    // data-scroll-behavior: al cambiar de página Next salta arriba sin la animación del smooth (que queda para las anclas).
+    <html
+      lang="es-AR"
+      data-scroll-behavior="smooth"
+      className={`${bigShoulders.variable} ${plexMono.variable} ${inter.variable} antialiased`}
+    >
+      <body>
+        <ScrollAlInicio />
+        {children}
+      </body>
     </html>
   );
 }

@@ -1,6 +1,6 @@
-import { mensajes, paginasPlagas, plagas, rutaPlaga } from "@/content";
+import Link from "next/link";
+import { mensajes, plagas, rutaPlaga } from "@/content";
 import { externo, waLink } from "@/lib/links";
-import { Enlaces } from "./ui/Enlaces";
 import { PlagaRing } from "./ui/PlagaRing";
 import { Etiqueta, Titulo } from "./ui/Textos";
 
@@ -21,10 +21,9 @@ export function Plagas() {
         <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:gap-4 lg:grid-cols-4">
           {plagas.items.map((p) => (
             <li key={p.id} className="flex min-w-0">
-              {/* Toda la tarjeta es el link a WhatsApp, con mensaje que nombra la plaga. */}
-              <a
-                href={waLink(mensajes.plaga(p.nombre, p.emoji))}
-                {...externo}
+              {/* Toda la tarjeta es el link a la página de la plaga. */}
+              <Link
+                href={rutaPlaga(p.slug)}
                 className={`${tarjeta} border-grafito bg-carbon hover:border-rojo lg:min-h-[25rem]`}
               >
                 <PlagaRing
@@ -38,12 +37,12 @@ export function Plagas() {
                 </p>
                 <span className="etiqueta mt-auto pt-4 text-rojo lg:pt-6">
                   {plagas.cta}
-                  <span className="sr-only"> por WhatsApp</span>{" "}
+                  <span className="sr-only"> sobre {p.nombre.toLowerCase()}</span>{" "}
                   <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">
                     →
                   </span>
                 </span>
-              </a>
+              </Link>
             </li>
           ))}
           {/* 7 plagas + esta = 8: ocupa el hueco que queda al lado de la última (2×4 en móvil, 4×2 en desktop). */}
@@ -64,16 +63,6 @@ export function Plagas() {
             </a>
           </li>
         </ul>
-
-        <nav aria-labelledby="plagas-mas-info" className="mt-10 md:mt-14">
-          <h3 id="plagas-mas-info" className="etiqueta text-ceniza">
-            {plagas.masInfo}
-          </h3>
-          <Enlaces
-            enlaces={paginasPlagas.map((p) => ({ nombre: p.nombre, href: rutaPlaga(p.slug) }))}
-            className="mt-4"
-          />
-        </nav>
       </div>
     </section>
   );

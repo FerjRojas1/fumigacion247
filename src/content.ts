@@ -47,43 +47,11 @@ export const seo = {
   sufijo: `${marca.nombre} Fumigaciones`,
 };
 
-/** Barrios y zonas donde trabajamos. Se muestran como texto en la página y van a los datos para Google.
- *  TODO: validar con el cliente (sumar o sacar zonas del Gran Buenos Aires). */
-export const zonas = {
-  titulo: "Zonas donde fumigamos",
-  cabaIntro: "Todos los barrios de CABA, entre ellos",
-  caba: [
-    "Balvanera",
-    "Almagro",
-    "Recoleta",
-    "Palermo",
-    "Caballito",
-    "San Cristóbal",
-    "Monserrat",
-    "San Nicolás",
-    "Retiro",
-    "San Telmo",
-    "Boedo",
-    "Villa Crespo",
-    "Belgrano",
-    "Colegiales",
-    "Flores",
-    "Barracas",
-    "La Boca",
-    "Parque Patricios",
-    "Villa Urquiza",
-    "Núñez",
-  ],
-  gba: "Gran Buenos Aires: zona norte, oeste y sur. Consultanos por tu localidad.",
-};
-
 /** Mensajes prearmados de WhatsApp. Cada uno termina con un emoji referido a la consulta;
  *  los emojis de servicios, plagas y presupuestos están en el campo `emoji` de cada ítem. */
 export const mensajes = {
   general: "Hola, tengo una plaga y quiero consultar 🐛",
   otraPlaga: "Hola, tengo otra plaga y te mando una foto 📸",
-  servicio: (servicio: string, emoji: string) => `Hola, quiero consultar por ${servicio.toLowerCase()} ${emoji}`,
-  plaga: (plaga: string, emoji: string) => `Hola, tengo un problema de ${plaga.toLowerCase()} ${emoji}`,
   presupuesto: (para: string, emoji: string) => `Hola, quiero pedir un presupuesto para ${para} ${emoji}`,
 };
 
@@ -143,26 +111,25 @@ export type AcentoServicio = "rojo" | "verde" | "celeste";
 export const servicios = {
   etiqueta: "Servicios",
   publico: "Para hogares, empresas y consorcios",
-  cta: "Consultar",
-  masInfo: "Más información de cada servicio",
+  cta: "Ver más",
   items: [
-    { nombre: "Fumigaciones", emoji: "💨", descripcion: "Tratamiento integral para casas, comercios y edificios." },
+    { slug: "fumigaciones", nombre: "Fumigaciones", emoji: "💨", descripcion: "Tratamiento integral para casas, comercios y edificios." },
     {
-      nombre: "Fumigaciones ecológicas",
+      slug: "fumigacion-ecologica", nombre: "Fumigaciones ecológicas",
       emoji: "♻️",
       descripcion: "Productos de bajo impacto para ambientes con chicos, mascotas o alimentos.",
       acento: "verde",
     },
-    { nombre: "Desinsectaciones", emoji: "🐜", descripcion: "Cucarachas, hormigas, pulgas, chinches y otros insectos." },
-    { nombre: "Desratizaciones", emoji: "🐀", descripcion: "Ratas y ratones: cebos, tramperas y cierre de accesos." },
-    { nombre: "Control de plagas", emoji: "🛡️", descripcion: "Planes preventivos con visitas periódicas y certificado." },
+    { slug: "desinsectacion", nombre: "Desinsectaciones", emoji: "🐜", descripcion: "Cucarachas, hormigas, pulgas, chinches y otros insectos." },
+    { slug: "desratizacion", nombre: "Desratizaciones", emoji: "🐀", descripcion: "Ratas y ratones: cebos, tramperas y cierre de accesos." },
+    { slug: "control-de-plagas", nombre: "Control de plagas", emoji: "🛡️", descripcion: "Planes preventivos con visitas periódicas y certificado." },
     {
-      nombre: "Limpieza de tanques de agua",
+      slug: "limpieza-de-tanques", nombre: "Limpieza de tanques de agua",
       emoji: "💧",
       descripcion: "Limpieza y desinfección para casas, comercios y consorcios.",
       acento: "celeste",
     },
-  ] as { nombre: string; emoji: string; descripcion: string; acento?: AcentoServicio }[],
+  ] as { slug: string; nombre: string; emoji: string; descripcion: string; acento?: AcentoServicio }[],
 };
 
 export const fraseMarca = {
@@ -174,18 +141,17 @@ export const plagas = {
   etiqueta: "Plagas que controlamos",
   titulo: ["UNA PLAGA,", "UN ESPECIALISTA."],
   texto: "Cada plaga tiene su método. Elegí la tuya y escribinos: te respondemos a cualquier hora.",
-  cta: "Consultar",
-  masInfo: "Más información de cada plaga",
+  cta: "Ver más",
   items: [
     // Chinches, pulgas y avispas no tienen emoji propio: se usa el más cercano.
-    { id: "cucaracha", nombre: "Cucarachas", emoji: "🪳", escala: 0.7, linea: "Gel y cebos en grietas, cocina y baños." },
-    { id: "rata", nombre: "Ratas", emoji: "🐀", escala: 0.76, linea: "Cebos, tramperas y cierre de accesos." },
-    { id: "chinche", nombre: "Chinches", emoji: "🛏️", escala: 0.7, linea: "Colchones, camas, muebles y ambientes." },
-    { id: "pulga", nombre: "Pulgas", emoji: "🐾", escala: 0.74, linea: "Pisos, alfombras y zonas de mascotas." },
-    { id: "avispa", nombre: "Avispas", emoji: "🐝", escala: 0.74, linea: "Retiro del avispero sin que te expongas." },
-    { id: "abeja", nombre: "Abejas", emoji: "🍯", escala: 0.74, linea: "Manejo seguro del enjambre." },
-    { id: "murcielago", nombre: "Murciélagos", emoji: "🦇", escala: 0.82, linea: "Retiro de la colonia y cierre de accesos." },
-  ] satisfies { id: PlagaId; nombre: string; emoji: string; escala: number; linea: string }[],
+    { id: "cucaracha", slug: "cucarachas", nombre: "Cucarachas", emoji: "🪳", escala: 0.7, linea: "Gel y cebos en grietas, cocina y baños." },
+    { id: "rata", slug: "ratas", nombre: "Ratas", emoji: "🐀", escala: 0.76, linea: "Cebos, tramperas y cierre de accesos." },
+    { id: "chinche", slug: "chinches", nombre: "Chinches", emoji: "🛏️", escala: 0.7, linea: "Colchones, camas, muebles y ambientes." },
+    { id: "pulga", slug: "pulgas", nombre: "Pulgas", emoji: "🐾", escala: 0.74, linea: "Pisos, alfombras y zonas de mascotas." },
+    { id: "avispa", slug: "avispas", nombre: "Avispas", emoji: "🐝", escala: 0.74, linea: "Retiro del avispero sin que te expongas." },
+    { id: "abeja", slug: "abejas", nombre: "Abejas", emoji: "🍯", escala: 0.74, linea: "Manejo seguro del enjambre." },
+    { id: "murcielago", slug: "murcielagos", nombre: "Murciélagos", emoji: "🦇", escala: 0.82, linea: "Retiro de la colonia y cierre de accesos." },
+  ] satisfies { id: PlagaId; slug: string; nombre: string; emoji: string; escala: number; linea: string }[],
   otra: {
     titulo: "¿OTRA PLAGA?",
     texto: "Contanos qué ves y mandanos una foto. Te decimos qué hacer.",
@@ -293,7 +259,7 @@ export const cierre = {
 
 export const ubicacion = {
   etiqueta: "Dónde estamos",
-  aclaracion: `Es nuestra base: el servicio lo hacemos a domicilio en ${contacto.zona}.`,
+  aclaracion: "Es nuestra base: el servicio lo hacemos a domicilio en CABA y Gran Buenos Aires.",
   mapaTitulo: `Mapa de la ubicación de ${marca.nombre}`,
 };
 
@@ -333,14 +299,11 @@ export type PaginaDetalle = {
 };
 
 export const detalle = {
-  ctaWhatsapp: "Escribinos por WhatsApp",
-  ctaLlamar: "Llamar ahora",
   guardia: "Guardia 24 horas · Los 7 días",
   inicio: "Inicio",
   plagasTitulo: "Otras plagas que controlamos",
   serviciosTitulo: "Nuestros servicios",
   faqTitulo: "Preguntas frecuentes",
-  cierre: "¿Lo necesitás ahora? Escribinos y vamos, a cualquier hora, en CABA y GBA.",
 };
 
 export const paginasPlagas: PaginaDetalle[] = [
@@ -633,6 +596,54 @@ export const paginasPlagas: PaginaDetalle[] = [
 ];
 
 export const paginasServicios: PaginaDetalle[] = [
+  {
+    slug: "fumigaciones",
+    nombre: "Fumigaciones",
+    emoji: "💨",
+    h1: ["FUMIGACIONES", "24 HORAS"],
+    title: "Fumigaciones 24 horas en CABA y GBA",
+    descripcion:
+      "Fumigaciones las 24 horas, los 7 días, en CABA y GBA: casas, departamentos, comercios y edificios. Diagnóstico, tratamiento y seguimiento. También urgencias.",
+    intro:
+      "Una fumigación bien hecha empieza por saber qué plaga hay y dónde se esconde. Revisamos el lugar, elegimos el tratamiento y lo aplicamos donde hace falta. Trabajamos las 24 horas, los 7 días, en CABA y GBA.",
+    secciones: [
+      {
+        titulo: "Qué incluye",
+        items: [
+          "Diagnóstico del lugar y de la plaga.",
+          "Tratamiento con el producto y el método adecuados.",
+          "Indicaciones de cuidado antes y después.",
+          "Seguimiento si la plaga lo necesita.",
+        ],
+      },
+      {
+        titulo: "Dónde fumigamos",
+        texto:
+          "Casas, departamentos, comercios, oficinas, depósitos y edificios completos. En consorcios coordinamos los horarios para molestar lo menos posible a los vecinos.",
+      },
+      {
+        titulo: "A cualquier hora",
+        texto:
+          "Las plagas no esperan al lunes. Atendemos de día, de noche, fines de semana y feriados, también urgencias.",
+      },
+      {
+        titulo: "Cuidados",
+        texto:
+          "Según el producto, te pedimos guardar alimentos, ventilar o salir un rato. Antes de empezar te decimos qué hacer y cuánto esperar.",
+      },
+    ],
+    faq: [
+      {
+        pregunta: "¿Cuánto dura una fumigación?",
+        respuesta:
+          "Depende del tamaño del lugar y de la plaga. Un departamento suele llevar menos de una hora. Te lo confirmamos antes de ir.",
+      },
+      {
+        pregunta: "¿Hacen fumigaciones de urgencia?",
+        respuesta: "Sí. Trabajamos las 24 horas, los 7 días, incluso feriados, en CABA y GBA.",
+      },
+    ],
+  },
   {
     slug: "fumigacion-ecologica",
     nombre: "Fumigación ecológica",

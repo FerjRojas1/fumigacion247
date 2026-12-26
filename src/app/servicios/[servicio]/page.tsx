@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PaginaDetalle } from "@/components/PaginaDetalle";
-import { detalle, mensajes, paginasServicios, rutaServicio } from "@/content";
+import { detalle, paginasServicios, rutaServicio } from "@/content";
 import { metadataDetalle } from "@/lib/metadata";
 
 const buscar = (slug: string) => paginasServicios.find((p) => p.slug === slug);
@@ -25,7 +25,6 @@ export default async function PaginaServicio({ params }: PageProps<"/servicios/[
       ruta={rutaServicio(pagina.slug)}
       seccion="Servicios"
       seccionHref="/#servicios"
-      mensaje={mensajes.servicio(pagina.nombre, pagina.emoji)}
       relacionadas={{
         titulo: detalle.serviciosTitulo,
         enlaces: paginasServicios

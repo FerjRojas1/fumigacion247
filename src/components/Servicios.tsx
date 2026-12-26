@@ -1,6 +1,5 @@
-import { mensajes, paginasServicios, rutaServicio, servicios, type AcentoServicio } from "@/content";
-import { externo, waLink } from "@/lib/links";
-import { Enlaces } from "./ui/Enlaces";
+import Link from "next/link";
+import { rutaServicio, servicios, type AcentoServicio } from "@/content";
 
 /** Clases completas (no armadas con template) para que Tailwind las detecte. */
 const acentos: Record<AcentoServicio, string> = {
@@ -26,9 +25,8 @@ export function Servicios() {
           const derecha = i % 2 === 1;
           return (
             <li key={s.nombre} className="border-t border-grafito">
-              <a
-                href={waLink(mensajes.servicio(s.nombre, s.emoji))}
-                {...externo}
+              <Link
+                href={rutaServicio(s.slug)}
                 className={`group contenedor block py-7 text-left md:py-11 ${derecha ? "md:text-right md:max-[1359.98px]:pr-24" : ""}`}
               >
                 <h3 className={`titulo text-[clamp(1.9rem,10vw,8.5rem)] text-hueso transition-colors ${acentos[s.acento ?? "rojo"]}`}>
@@ -42,28 +40,16 @@ export function Servicios() {
                 {/* Visible en móvil y tablets (también acostadas). En escritorio con mouse, el hover del título ya indica que es un link. */}
                 <span className="etiqueta mt-4 block text-rojo lg:pointer-fine:sr-only">
                   {servicios.cta}
-                  <span className="sr-only"> por WhatsApp</span>{" "}
+                  <span className="sr-only"> sobre {s.nombre.toLowerCase()}</span>{" "}
                   <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">
                     →
                   </span>
                 </span>
-              </a>
+              </Link>
             </li>
           );
         })}
       </ul>
-
-      <nav aria-labelledby="servicios-mas-info" className="border-t border-grafito">
-        <div className="contenedor py-10 md:py-14">
-          <h3 id="servicios-mas-info" className="etiqueta text-ceniza">
-            {servicios.masInfo}
-          </h3>
-          <Enlaces
-            enlaces={paginasServicios.map((p) => ({ nombre: p.nombre, href: rutaServicio(p.slug) }))}
-            className="mt-4"
-          />
-        </div>
-      </nav>
     </section>
   );
 }

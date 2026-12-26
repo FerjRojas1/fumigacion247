@@ -1,4 +1,4 @@
-import { contacto, ubicacion, zonas } from "@/content";
+import { contacto, ubicacion } from "@/content";
 
 /** Franja con la dirección de la empresa y el mapa de referencia, entre el cierre y el footer. */
 export function Ubicacion() {
@@ -18,10 +18,6 @@ export function Ubicacion() {
             </span>
           </address>
           <p className="mt-4 max-w-sm text-[17px] leading-[1.7] text-hueso-suave">{ubicacion.aclaracion}</p>
-          <h3 className="etiqueta mt-8 text-ceniza">{zonas.titulo}</h3>
-          <p className="mt-3 max-w-md text-[15px] leading-[1.7] text-hueso-suave">
-            {zonas.cabaIntro} {zonas.caba.join(", ")}. {zonas.gba}
-          </p>
         </div>
         <div className="mapa-oscuro aspect-[4/3] w-full overflow-hidden border border-grafito md:aspect-[16/10]">
           <iframe

@@ -17,21 +17,49 @@ const botonRed =
 export async function Footer() {
   const anio = await anioActual();
 
+  const grupos = [
+    { titulo: footer.servicios, enlaces: paginasServicios.map((p) => ({ nombre: p.nombre, href: rutaServicio(p.slug) })) },
+    { titulo: footer.plagas, enlaces: paginasPlagas.map((p) => ({ nombre: p.nombre, href: rutaPlaga(p.slug) })) },
+  ];
+
   return (
     <footer className="pb-[env(safe-area-inset-bottom)]">
-      <div className="contenedor flex flex-col gap-10 py-14 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-4">
-          <LogoMark size={64} />
-          <div>
-            <p className="titulo text-[28px]">
-              <span className="block">{footer.marca}</span>
-              <span className="block text-[20px] text-rojo">{footer.marcaRoja}</span>
-            </p>
-            <p className="etiqueta mt-1.5 text-ceniza">{footer.bajada}</p>
+      {/* Una sola franja: marca a la izquierda, links en el centro y redes a la derecha (apilado en móvil). */}
+      <div className="contenedor grid gap-10 py-12 lg:grid-cols-[auto_1fr_auto] lg:items-start lg:gap-x-14 lg:gap-y-6">
+        <div className="lg:col-start-1 lg:row-start-1">
+          <div className="flex items-center gap-4">
+            <LogoMark size={56} />
+            <div>
+              <p className="titulo text-[26px]">
+                <span className="block">{footer.marca}</span>
+                <span className="block text-[19px] text-rojo">{footer.marcaRoja}</span>
+              </p>
+              <p className="etiqueta mt-1.5 text-ceniza">{footer.bajada}</p>
+            </div>
           </div>
         </div>
 
-        <div className="flex gap-3">
+        <nav aria-label="Plagas y servicios" className="grid gap-8 sm:grid-cols-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:justify-self-center lg:gap-12">
+          {grupos.map((grupo) => (
+            <div key={grupo.titulo}>
+              <p className="etiqueta text-ceniza">{grupo.titulo}</p>
+              <ul className="mt-3 columns-2 gap-6">
+                {grupo.enlaces.map((e) => (
+                  <li key={e.href} className="break-inside-avoid">
+                    <Link
+                      href={e.href}
+                      className="inline-flex min-h-8 items-center text-[14px] leading-tight text-hueso-suave transition-colors hover:text-hueso"
+                    >
+                      {e.nombre}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+
+        <div className="flex gap-3 lg:col-start-3 lg:row-span-2 lg:row-start-1">
           {contacto.instagram && (
             <a href={instagramLink()} {...externo} aria-label="Seguinos en Instagram" className={botonRed}>
               <IconInstagram width={24} height={24} />
@@ -43,32 +71,9 @@ export async function Footer() {
             </a>
           )}
         </div>
-      </div>
 
-      <nav aria-label="Plagas y servicios" className="border-t border-grafito">
-        <div className="contenedor grid gap-8 py-10 sm:grid-cols-2">
-          {[
-            { titulo: footer.servicios, enlaces: paginasServicios.map((p) => ({ nombre: p.nombre, href: rutaServicio(p.slug) })) },
-            { titulo: footer.plagas, enlaces: paginasPlagas.map((p) => ({ nombre: p.nombre, href: rutaPlaga(p.slug) })) },
-          ].map((grupo) => (
-            <div key={grupo.titulo}>
-              <p className="etiqueta text-ceniza">{grupo.titulo}</p>
-              <ul className="mt-4 flex flex-col">
-                {grupo.enlaces.map((e) => (
-                  <li key={e.href}>
-                    <Link href={e.href} className="inline-flex min-h-10 items-center text-[15px] text-hueso-suave transition-colors hover:text-hueso">
-                      {e.nombre}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </nav>
-
-      <div className="border-t border-grafito">
-        <div className="contenedor flex flex-col gap-3 py-6 text-[13px] text-ceniza sm:flex-row sm:items-center sm:justify-between">
+        {/* En móvil va al final; en desktop, debajo de la marca. */}
+        <div className="flex flex-col gap-1 text-[13px] text-ceniza lg:col-start-1 lg:row-start-2">
           <p>
             © {anio} {footer.legal}
           </p>
